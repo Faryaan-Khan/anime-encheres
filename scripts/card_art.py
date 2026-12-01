@@ -5,7 +5,10 @@
 
 The folder holds one sub-folder per universe ("Dragon Ball", "One Piece" ...), each
 with pictures named after the character as the game shows it ("Grand Priest.png").
-Pictures directly in the folder, outside a universe folder, are ignored.
+Pictures directly in the folder, outside a universe folder, are ignored. Characters
+listed in src/assets/cards/held.json are skipped too: the owner has their pictures
+ready but wants them published later. To publish them, remove them from that list
+and run the script again (their faces are already placed in src/data/faces.json).
 
 For each picture that is new or changed since last time (compared by content hash,
 kept in src/assets/cards/sources.json; --all redoes everything):
@@ -49,6 +52,7 @@ UNIVERSE_NAMES = {
 }
 SIZE = (420, 588)
 CROPS = CARDS / 'crops.json'
+HELD = CARDS / 'held.json'
 PICTURE = re.compile(r'\.(png|jpe?g|webp|avif)$', re.I)
 
 
@@ -71,6 +75,7 @@ def main(argv):
     faces = json.loads(FACES.read_text()) if FACES.exists() else {}
     credits = CREDITS.read_text()
     crops = json.loads(CROPS.read_text()) if CROPS.exists() else {}
+    held = set(json.loads(HELD.read_text())) if HELD.exists() else set()
     done, skipped, problems = [], [], []
 
     for folder in sorted(p for p in source.iterdir() if p.is_dir()):
@@ -86,6 +91,13 @@ def main(argv):
             key = slug(file.stem)
             cid = key if key in names else None
             if not cid:
+                # "Karin Uzumaki" for "Karin", "Captain Yamato" for "Yamato": the game's
+                # name is all of it, as whole words, and only one character fits.
+                inside = [n for n in names if f'-{n}-' in f'-{key}-']
+                if len(inside) == 1:
+                    cid = inside[0]
+                    problems.append(f'"{folder.name}/{file.name}" read as {names[cid]} (fuller name)')
+            if not cid:
                 close = difflib.get_close_matches(key, list(names), 1, 0.85)
                 if close:
                     cid = close[0]
@@ -93,6 +105,10 @@ def main(argv):
                 else:
                     problems.append(f'"{folder.name}/{file.name}": no character of that name in {UNIVERSE_NAMES[verse]}')
                     continue
+            if cid in held:
+                skipped.append(cid)
+                problems.append(f'{names[cid]}: held back (src/assets/cards/held.json), not published')
+                continue
             digest = hashlib.sha1(file.read_bytes()).hexdigest()
             if not redo_all and sources.get(cid) == digest and (CARDS / f'{cid}.webp').exists():
                 skipped.append(cid)
