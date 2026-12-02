@@ -415,12 +415,12 @@ Google account, so test it by hand after changes.
   in `src/assets/cards/crops.json`, writes the WebP and the `CREDITS.md` row, and lists
   every character whose face must be placed. Pictures outside a universe folder are
   ignored on purpose (for example "Imu mommy.png", which the owner keeps out of the
-  game). As of 2 Dec 2026: all 52 Dragon Ball characters, all 62 One Piece characters, Naruto's
-  top 50 and 6 Jujutsu Kaisen ones (Sukuna, Gojo, Yuta, Yuji, Kenjaku, Yuki). **Held
-  back:** the owner has pictures of Naruto's last eight (Sai, Haku, Kiba, Ino, Konohamaru,
-  Tenten, Karin, Iruka) but wants them published later, when he says so. They are listed
-  in `src/assets/cards/held.json`, which the script skips; their faces are already placed.
-  To publish: empty that list, run the script, commit and push. Names may also be fuller
+  game). As of 3 Dec 2026: all 52 Dragon Ball characters, all 62 One Piece characters, all 58
+  Naruto characters and 6 Jujutsu Kaisen ones (Sukuna, Gojo, Yuta, Yuji, Kenjaku, Yuki).
+  The owner may hold pictures back to publish later: list their ids in
+  `src/assets/cards/held.json` (empty now), which the script skips. Naruto's last eight
+  were held this way from 2 to 3 Dec 2026. To process one universe only, point the
+  script at a folder holding just that universe's sub-folder. Names may also be fuller
   than the game's ("Karin Uzumaki" → Karin, "Captain Yamato" → Yamato). The folder also holds Bellamy, Brogy and Dorry, who are not in the game's One Piece list, so the script skips them. The Notices page's
   "Pictures" paragraph says some cards show pictures made for the fan game, removed on
   request (until 22 Nov 2026 it still said the game had none).
