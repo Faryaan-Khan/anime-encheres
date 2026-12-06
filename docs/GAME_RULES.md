@@ -152,6 +152,11 @@ and once they accept you appear in each other's friends leaderboard. When you cr
 private room you can invite a friend with one tap; the invitation appears on their home
 screen.
 
+Tap a player in a leaderboard, in your friends list or on a results screen to see their
+profile: picture, country, trophies in each mode, league, games and win rate, best streak,
+and whether you are friends (with a button to send a request). Removing a friend takes two
+taps, so it cannot happen by accident. On your own profile, tap your picture to change it.
+
 ### The bluff
 
 Only the drawer knows what the card is worth.
@@ -321,6 +326,12 @@ Ton profil a un tag de joueur. Donne-le à un ami, ou saisis le sien dans l'écr
 une fois la demande acceptée vous apparaissez dans le classement d'amis l'un de l'autre.
 Quand tu crées un salon privé, tu peux inviter un ami d'un geste ; l'invitation apparaît
 sur son écran d'accueil.
+
+Touche un joueur dans un classement, ta liste d'amis ou un écran de résultats pour voir son
+profil : photo, pays, trophées dans chaque mode, ligue, parties et taux de victoire,
+meilleure série, et si vous êtes amis (avec un bouton pour envoyer une demande). Retirer un
+ami demande deux gestes, pour éviter les erreurs. Sur ton propre profil, touche ta photo
+pour la changer.
 
 ### Le bluff
 

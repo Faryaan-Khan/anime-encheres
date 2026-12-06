@@ -11,6 +11,7 @@ import { MODES, trioQueue, trioVerse } from '../match/config';
 import { modeName } from '../modes';
 import { play } from '../sound';
 import { Confetti, CountUp } from './Effects';
+import { PlayerCard } from './PlayerCard';
 
 interface Props {
   view: GameView;
@@ -21,6 +22,8 @@ interface Props {
    * member of that side). Every other player gets the button.
    */
   onAddFriend?: (seat: number, member: number) => Promise<{ status: AddFriendStatus }>;
+  /** Online games: the room, so a tap on a player's name opens their profile. */
+  roomCode?: string;
   /** Quick matches: look for a new opponent instead of a rematch. */
   /** Quick matches: search again, in this match's mode or another. */
   onFindAnother?: (mode?: string) => void;
@@ -47,6 +50,7 @@ export function Final({
   view,
   onRematch,
   onAddFriend,
+  roomCode,
   onFindAnother,
   mode,
   forfeit = null,
@@ -56,6 +60,9 @@ export function Final({
   onHome,
 }: Props) {
   const { t, money } = useI18n();
+  // Online games: a tap on a player's name opens their profile.
+  const [opened, setOpened] = useState<{ seat: number; member: number } | null>(null);
+  const canOpen = Boolean(roomCode);
   const judged = judgeAll(view.players.map((p) => p.team.map((id) => getCharacter(id).power)));
   const three = view.players.length === 3;
   // In a ranked 1v1v1 the server's places count: a player who gave up is last.
@@ -132,6 +139,7 @@ export function Final({
         )}
       </header>
 
+      {opened && roomCode && <PlayerCard source={{ code: roomCode, ...opened }} onClose={() => setOpened(null)} />}
       {view.players.map((player) => {
         // The card that carries the team gets a marker.
         const best = Math.max(0, ...player.team.map((id) => getCharacter(id).power));
@@ -145,7 +153,11 @@ export function Final({
               <div className="team__title">
                 <h2>
                   {three && <span className="team__place">{t(`final.place.${verdict.places[player.seat]}` as StringKey)}</span>}
-                  {player.name}
+                  {canOpen ? (
+                    <PlayerNames view={view} seat={player.seat} onOpen={(member) => setOpened({ seat: player.seat, member })} />
+                  ) : (
+                    player.name
+                  )}
                 </h2>
                 {onAddFriend && <FriendButtons view={view} seat={player.seat} onAddFriend={onAddFriend} />}
               </div>
@@ -268,5 +280,33 @@ function FriendButtons({
         />
       ))}
     </span>
+  );
+}
+
+/**
+ * A side's name on the results screen, as buttons that open each player's
+ * profile: one name, or in 2v2 each member's.
+ */
+function PlayerNames({ view, seat, onOpen }: { view: GameView; seat: number; onOpen(member: number): void }) {
+  const { t } = useI18n();
+  const members = view.format === 'teams' ? (view.members?.[seat] ?? []) : [];
+  if (members.length === 0) {
+    return (
+      <button type="button" className="team__who" onClick={() => onOpen(0)} title={t('player.open')}>
+        {view.players[seat].name}
+      </button>
+    );
+  }
+  return (
+    <>
+      {members.map((m, i) => (
+        <span key={m.member}>
+          {i > 0 && ' & '}
+          <button type="button" className="team__who" onClick={() => onOpen(m.member)} title={t('player.open')}>
+            {m.name}
+          </button>
+        </span>
+      ))}
+    </>
   );
 }

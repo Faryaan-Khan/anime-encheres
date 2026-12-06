@@ -205,6 +205,7 @@ function Game({ view, room, matched }: { view: GameView; room: OnlineRoom; match
         onFindAnother={matched?.onFindAnother}
         mode={matched?.mode}
         onAddFriend={view.code ? (seat, member) => addFriendInRoom(view.code as string, seat, member) : undefined}
+        roomCode={view.code ?? undefined}
         forfeit={view.forfeit ?? null}
         trophies={
           view.you !== null && view.result?.deltas && typeof view.result.trophies?.[view.you] === 'number'

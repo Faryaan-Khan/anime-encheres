@@ -86,12 +86,57 @@ export interface Profile {
 
 export interface LeaderboardRow {
   rank: number;
+  /** Opens the player's profile (older servers do not send it). */
+  tag?: string;
   name: string;
   country: string | null;
   /** A character id, '' for none (old profiles may hold a retired symbol number). */
   avatar: string | number;
   value: number;
   you: boolean | null;
+}
+
+/** How the viewer is linked to a player whose profile they open. */
+export type Relation = 'self' | 'friends' | 'sent' | 'incoming' | 'none';
+
+/** What other players see of a profile: no recent games, history, sign-in or name rules. */
+export interface PublicProfile {
+  /** `null` for a player who has never played ranked (no profile yet). */
+  tag: string | null;
+  name: string;
+  country: string | null;
+  avatar: string | number;
+  /** Overall score. */
+  trophies: number;
+  best: number;
+  rank: number | null;
+  players: number;
+  modes: Array<{ mode: string; trophies: number; best: number; games: number; wins: number }>;
+  peak: number;
+  legendAt: string | null;
+  games: number;
+  wins: number;
+  losses: number;
+  ties: number;
+  bestStreak: number;
+  bestRank: number | null;
+  /** When the profile was made. */
+  since: string | null;
+  relation: Relation;
+}
+
+/** Where a profile is opened from: a tag (leaderboards, friends), or a seat of a finished room. */
+export type ProfileSource = { tag: string } | { code: string; seat: number; member?: number };
+
+export function getPlayerProfile(source: ProfileSource): Promise<PublicProfile | null> {
+  return 'tag' in source
+    ? call('player_profile', { p_token: getPlayerToken(), p_tag: source.tag })
+    : call('seat_profile', {
+        p_code: source.code,
+        p_token: getPlayerToken(),
+        p_seat: source.seat,
+        p_member: source.member ?? 0,
+      });
 }
 
 export interface Leaderboard {

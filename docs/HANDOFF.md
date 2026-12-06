@@ -36,7 +36,7 @@ built from. The only manual step in the whole system is applying a new database 
 npm install
 npm run dev          # local site, talks to the live database through .env
 npm run typecheck    # TypeScript strict
-npm test             # 257 unit and database tests (no external service needed)
+npm test             # 261 unit and database tests (no external service needed)
 npm run test:e2e     # real browsers against the real SQL; needs Chrome (CHROME_PATH)
 npm run ratings      # after editing src/data/rosters.json
 npm run build:opponent  # after editing src/bot/: rebuild the Edge Function bundle
@@ -117,6 +117,7 @@ Migrations, to be run in this order in the Supabase SQL editor. All are idempote
 | `0017_three_players.sql` | 1v1v1: seats 0–2 (constraints widened), `play_as` and `begin_game` for two or three players (next seat = `(seat + 1) % n`; sold once everyone but the high bidder has passed), `create_room` accepts `trio`, `settle_trio` records trio games with `matches.places` and `profile2` (no trophies) |
 | `0018_ranked_trio.sql` | Ranked 1v1v1: `find_trio` (queue per universe, stand-ins fill empty seats after the usual wait: `trio_fill`), `rooms.bot_seats` and `left_seats`, `enforce_trio`, `bot_step_trio`, `trio_leave`, `trio_finish`, `trio_bot_move`, `bot_choice_seat` (bot_choice for any seat); `settle_trio` ranks (givers-up last) and moves the single `trio` rating (pairwise win/loss, averaged). `is_mode('trio')`, `total_weight` + 1 (overall over 10 shares). `enforce`, `bot_step`, `resign`, `leave_queue` branch off for 1v1v1 and are otherwise as before |
 | `0019_friends_after_match.sql` | `add_friend_seat` (friend request from the results screen by seat/member; to a stand-in it is stored in `ghost_requests` and shown as sent, never answered), `decline_all_friends`, `friends_json` and `remove_friend` with ghost requests; `bot_step`, `bot_step_trio`: the computer keeps its pace while the player watches and finishes at once only after `watching_seconds()` (15) without a poll; `resign` finishes a game against the computer at once for a player who can no longer buy |
+| `0020_player_profiles.sql` | Other players' profiles: `player_profile` (by tag) and `seat_profile` (by seat of a room the caller played in), built by `public_profile_json` (no recent games, history, sign-in or name rules) with `relation` (self, friends, sent, incoming, none). A stand-in gets `ghost_profile_json`, seeded like its friend-request tag, also found by tag from the requests sent; `ghost_requests.mode` (filled by trigger) and `ghost_overall`; `friends_json` shows a stand-in's score as an overall score. `leaderboard` rows carry `tag` |
 
 Functions the client calls:
 
@@ -134,6 +135,7 @@ Functions the client calls:
 | `leaderboard` | Overall or one mode; world, one country, or friends |
 | `get_friends`, `add_friend`, `answer_friend`, `remove_friend`, `decline_all_friends` | Friends by player tag |
 | `add_friend_seat` | Friend request from the results screen to the player in a seat |
+| `player_profile`, `seat_profile` | Another player's public profile, by tag or by seat |
 | `invite_friend`, `dismiss_invite` | Invitations to a private room |
 | `recovery_code`, `redeem_code` | Keeping a profile across devices with a code |
 | `link_account(token, intent)` | After Google sign-in: `link` keeps the guest, `fresh` starts a new account; answers `linked`, `created`, `switched` or `already` |
@@ -174,8 +176,8 @@ Things that have bitten this project, so that they do not again:
 - **A statement does not see its own writes.** In `roll_season`, updating ratings and
   recomputing overall scores in one statement used the old ratings. Use two statements.
 - **Where the latest version of a function lives.** Later migrations replace functions
-  from earlier ones. As of 0019: `bot_step`, `bot_step_trio`, `resign`, `friends_json` and
-  `remove_friend` are in 0019; `enforce`, `leave_queue`, `settle_trio`, `is_mode` and
+  from earlier ones. As of 0020: `leaderboard` and `friends_json` are in 0020; `bot_step`,
+  `bot_step_trio`, `resign` and `remove_friend` are in 0019; `enforce`, `leave_queue`, `settle_trio`, `is_mode` and
   `total_weight` in 0018; `play_as`, `begin_game` and `create_room` in 0017; `join_room`, `start_game`, `play`, `get_room`, `leaving`, `seat_of`, `public_rooms`
   and `room_view` in 0016; `profile_for`, `profile_json`, `roll_season`,
   `update_profile` and `auto_bid_seconds` in 0014; `touch` in 0013; `bot_choice` in 0012;
@@ -332,6 +334,13 @@ Short versions; details and reasons are in `docs/ARCHITECTURE.md`.
   Notices page), first in both font stacks but limited by `unicode-range` to the flag
   characters, so it is downloaded only by pages that show a flag.
 - **Removing a friend** takes two taps ("Remove", then "Yes, remove" or "Keep").
+- **Other players' profiles.** A tap on a player in a leaderboard, the friends list or a
+  results screen opens `PlayerCard` (a dialog): picture, name, country, tag, overall score
+  and league, trophies per mode, games, win rate, best streak, peak, best season rank,
+  playing since, and a friend button or where the two stand. A tap on oneself opens one's
+  own page. On one's own page the picture at the top jumps to the picture picker.
+  Against a stand-in the card looks like anyone's (`ghost_profile_json`: deterministic
+  numbers from the room and seat, no world rank), so players are still not told.
 - **Friends.** Players exchange a seven-character tag. A request must be accepted. There
   is a friends leaderboard, and the host of a private room can invite a friend, who sees
   the invitation on the home screen.

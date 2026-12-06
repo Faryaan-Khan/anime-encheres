@@ -1,6 +1,7 @@
 import { BackButton } from '../components/BackButton';
 import { useEffect, useState } from 'react';
 import { Avatar } from '../components/Avatar';
+import { PlayerCard } from '../components/PlayerCard';
 import { countryFlag, countryName } from '../data/countries';
 import { useI18n } from '../i18n';
 import type { StringKey } from '../i18n/strings';
@@ -25,6 +26,9 @@ export function Leaderboard() {
   const [country, setCountry] = useState<string | null>(null);
   const [board, setBoard] = useState<Board | null>(null);
   const [error, setError] = useState<StringKey | null>(null);
+  const [opened, setOpened] = useState<string | null>(null);
+  // A tap on a player opens their profile; on oneself, one's own page.
+  const open = (row: LeaderboardRow) => (row.you ? navigate('/profile') : row.tag && setOpened(row.tag));
 
   useEffect(() => {
     if (!ONLINE_AVAILABLE) return;
@@ -114,7 +118,7 @@ export function Leaderboard() {
               )}
               <ol className="leaders">
                 {board.rows.map((row) => (
-                  <LeaderRow key={row.rank} row={row} />
+                  <LeaderRow key={row.rank} row={row} onOpen={open} />
                 ))}
                 {(board.around ?? []).length > 0 && (
                   <>
@@ -122,7 +126,7 @@ export function Leaderboard() {
                       ⋮
                     </li>
                     {board.around!.map((row) => (
-                      <LeaderRow key={`around-${row.rank}`} row={row} />
+                      <LeaderRow key={`around-${row.rank}`} row={row} onOpen={open} />
                     ))}
                   </>
                 )}
@@ -135,6 +139,8 @@ export function Leaderboard() {
         </>
       )}
 
+      {opened && <PlayerCard source={{ tag: opened }} onClose={() => setOpened(null)} />}
+
       <div className="form__actions">
         <BackButton className="btn" />
         <button type="button" className="btn btn--primary" onClick={() => navigate('/friends')}>
@@ -146,11 +152,10 @@ export function Leaderboard() {
 }
 
 /** One line of a ranking. */
-function LeaderRow({ row }: { row: LeaderboardRow }) {
-  const { lang } = useI18n();
-  return (
-    <li className={row.you ? 'leaders__row leaders__row--you' : 'leaders__row'}>
-      <span className="leaders__rank">{row.rank}</span>
+function LeaderRow({ row, onOpen }: { row: LeaderboardRow; onOpen(row: LeaderboardRow): void }) {
+  const { t, lang } = useI18n();
+  const who = (
+    <>
       <Avatar value={row.avatar} size="sm" />
       <span className="leaders__name">
         {row.name}
@@ -161,6 +166,18 @@ function LeaderRow({ row }: { row: LeaderboardRow }) {
           </span>
         )}
       </span>
+    </>
+  );
+  return (
+    <li className={row.you ? 'leaders__row leaders__row--you' : 'leaders__row'}>
+      <span className="leaders__rank">{row.rank}</span>
+      {row.you || row.tag ? (
+        <button type="button" className="leaders__who" onClick={() => onOpen(row)} title={t('player.open')}>
+          {who}
+        </button>
+      ) : (
+        who
+      )}
       <span className="leaders__value">{row.value}</span>
     </li>
   );

@@ -44,7 +44,7 @@ if (!chromePath) {
 
 const db = new PGlite();
 await db.exec('create role anon nologin; create role authenticated nologin;');
-for (const file of ['0001_init.sql', '0002_matchmaking.sql', '0003_ranking.sql', '0004_character_powers.sql', '0005_accounts_and_opponent.sql', '0006_modes_and_friends.sql', '0007_seasons.sql', '0008_opponent_brain.sql', '0009_google_accounts.sql', '0010_fair_play.sql', '0011_autopilot.sql', '0012_passes_and_scales.sql', '0013_old_site_and_auto_bid.sql', '0014_seasons_names_avatars.sql', '0015_public_rooms.sql', '0016_team_rooms.sql', '0017_three_players.sql', '0018_ranked_trio.sql', '0019_friends_after_match.sql']) {
+for (const file of ['0001_init.sql', '0002_matchmaking.sql', '0003_ranking.sql', '0004_character_powers.sql', '0005_accounts_and_opponent.sql', '0006_modes_and_friends.sql', '0007_seasons.sql', '0008_opponent_brain.sql', '0009_google_accounts.sql', '0010_fair_play.sql', '0011_autopilot.sql', '0012_passes_and_scales.sql', '0013_old_site_and_auto_bid.sql', '0014_seasons_names_avatars.sql', '0015_public_rooms.sql', '0016_team_rooms.sql', '0017_three_players.sql', '0018_ranked_trio.sql', '0019_friends_after_match.sql', '0020_player_profiles.sql']) {
   await db.exec(readFileSync(new URL(`../supabase/migrations/${file}`, import.meta.url), 'utf8'));
 }
 
@@ -389,6 +389,15 @@ try {
   const ghost = await db.query(`select name from encheres.ghost_requests`);
   assert(ghost.rows.length === 1 && ghost.rows[0].name === names[1], 'the request to the stand-in is kept as sent');
   await snap(solo, 'match-final');
+  // The opponent's name opens a profile like anyone's, which shows the request as sent.
+  await solo.evaluate((name) => [...document.querySelectorAll('.team__who')].find((b) => b.textContent === name)?.click(), names[1]);
+  await until(solo, async () => (await sees(solo, '.player-card .player-card__name')), 'the opponent profile');
+  const card = await solo.$eval('.player-card', (e) => e.innerText);
+  assert(card.includes(names[1]) && /#[A-Z2-9]{7}/.test(card) && card.includes('Request sent'), `the opponent profile (${card})`);
+  assert(!/computer|ordinateur/i.test(card), 'the opponent profile does not mention the computer');
+  await snap(solo, 'player-card-opponent');
+  await click(solo, 'Close');
+  await until(solo, async () => !(await sees(solo, '.player-card[open]')), 'the profile to close');
   // Changing verse first: the other universes are offered, and picking one searches in it.
   assert(await click(solo, 'Change verse'), 'the verse can be changed after a game');
   const verses = await solo.$$eval('.again__modes button', (els) => els.map((e) => e.textContent.trim()));
@@ -407,6 +416,13 @@ try {
   assert((await solo.$$('.badge--earned')).length >= 1, 'the first badge is earned');
   await solo.select('select', 'MY');
   assert(await sees(solo, '.hero-card .avatar--none'), 'a profile without a picture shows the guest figure');
+  // The picture at the top leads straight to the picture picker.
+  await solo.click('.avatar-edit');
+  await until(
+    solo,
+    () => solo.$eval('#avatar-picker', (e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }),
+    'the picture picker in view',
+  );
   assert((await text(solo)).includes('Under 500 trophies you can change your name any time'), 'the name rule is explained');
   // Pick a character with a card picture as the profile picture.
   await solo.evaluate(() => document.querySelector('.avatar-picker__choice .avatar--character img')?.closest('button').click());
@@ -540,6 +556,18 @@ try {
   await until(ana, () => sees(ana, '.options input'), 'the leaderboard');
   await ana.evaluate(() => document.querySelectorAll('.options input')[1].click());
   await until(ana, async () => (await ana.$$('.leaders__row')).length === 2, 'the friends ranking');
+  // Ben's row opens his profile; Ana's own opens her own page.
+  await ana.evaluate(() => document.querySelector('.leaders__row:not(.leaders__row--you) .leaders__who').click());
+  await until(ana, async () => (await sees(ana, '.player-card .player-card__name')), 'Ben\'s profile');
+  const benCard = await ana.$eval('.player-card', (e) => e.innerText);
+  assert(benCard.includes('Ben') && benCard.includes('Friends'), `Ben's profile from the leaderboard (${benCard})`);
+  await snap(ana, 'player-card');
+  await click(ana, 'Close');
+  await ana.goto(`${base}#/friends`, { waitUntil: 'networkidle2' });
+  await until(ana, () => sees(ana, '.leaders__who'), 'the friends list');
+  await ana.evaluate(() => document.querySelector('.leaders__who').click());
+  await until(ana, async () => (await sees(ana, '.player-card .player-card__name')), 'Ben\'s profile from the friends list');
+  await click(ana, 'Close');
 
   // Ana opens a private room and invites Ben, who joins from his home screen.
   await ana.goto(`${base}#/online`, { waitUntil: 'networkidle2' });

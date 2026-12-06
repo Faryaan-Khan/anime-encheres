@@ -1,6 +1,7 @@
 import { BackButton } from '../components/BackButton';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Avatar } from '../components/Avatar';
+import { PlayerCard } from '../components/PlayerCard';
 import { useI18n } from '../i18n';
 import type { StringKey } from '../i18n/strings';
 import { toOnlineError } from '../online/api';
@@ -40,6 +41,8 @@ export function Friends() {
   const [copied, setCopied] = useState(false);
   /** The friend whose "Remove" was tapped once: a second tap, on "Yes, remove", is needed. */
   const [confirming, setConfirming] = useState<string | null>(null);
+  /** The tag of the player whose profile is open. */
+  const [opened, setOpened] = useState<string | null>(null);
 
   useEffect(() => {
     if (!ONLINE_AVAILABLE) return;
@@ -95,8 +98,10 @@ export function Friends() {
 
   const person = (p: Person, actions: JSX.Element) => (
     <li key={p.id} className="leaders__row">
-      <Avatar value={p.avatar} size="sm" />
-      <span className="leaders__name">{p.name}</span>
+      <button type="button" className="leaders__who" onClick={() => setOpened(p.tag)} title={t('player.open')}>
+        <Avatar value={p.avatar} size="sm" />
+        <span className="leaders__name">{p.name}</span>
+      </button>
       <span className="people__actions">{actions}</span>
     </li>
   );
@@ -287,6 +292,8 @@ export function Friends() {
           {t(error)}
         </p>
       )}
+
+      {opened && <PlayerCard source={{ tag: opened }} onClose={() => setOpened(null)} />}
 
       <div className="form__actions">
         <BackButton className="btn" />

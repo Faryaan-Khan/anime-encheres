@@ -17,6 +17,7 @@ import { RATINGS } from '../match/config';
 import { modeName } from '../modes';
 import { badgesOf, leagueOf, nextLeague } from '../ranking';
 import { CountUp } from '../components/Effects';
+import { LeagueEmblem, shortDate } from '../components/League';
 import { navigate } from '../router';
 import { writeStored } from '../storage';
 
@@ -148,7 +149,22 @@ export function Profile() {
     <main className="page">
       <section className="hero-card" style={{ '--league': overall.color } as CSSProperties}>
         <div className="hero-card__top">
-          <Avatar value={profile.avatar} size="lg" />
+          <button
+            type="button"
+            className="avatar-edit"
+            title={t('profile.avatar.change')}
+            aria-label={t('profile.avatar.change')}
+            onClick={() => {
+              const picker = document.getElementById('avatar-picker');
+              picker?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              picker?.querySelector<HTMLElement>('[aria-pressed="true"], button')?.focus({ preventScroll: true });
+            }}
+          >
+            <Avatar value={profile.avatar} size="lg" />
+            <span className="avatar-edit__pen" aria-hidden="true">
+              ✎
+            </span>
+          </button>
           <div>
             <h1 className="hero-card__name">{profile.name}</h1>
             <p className="hero-card__sub">
@@ -354,7 +370,7 @@ export function Profile() {
             ))}
           </select>
         </label>
-        <fieldset className="field">
+        <fieldset className="field" id="avatar-picker">
           <legend>{t('profile.avatar')}</legend>
           <AvatarPicker value={avatar} onChange={setAvatar} />
         </fieldset>
@@ -536,22 +552,6 @@ function Account({
   );
 }
 
-/** A shield in the colour of the league these trophies belong to. */
-function LeagueEmblem({ trophies, small }: { trophies: number; small?: boolean }) {
-  const { t } = useI18n();
-  const league = leagueOf(trophies);
-  return (
-    <span
-      className={`emblem${small ? ' emblem--sm' : ''}${league.key === 'league.legend' ? ' emblem--legend' : ''}`}
-      style={{ '--league': league.color } as CSSProperties}
-      title={t(league.key)}
-      aria-hidden="true"
-    >
-      {t(league.key).replace(/^(Ligue |League )?/, '').replace(/ League$/, '').charAt(0)}
-    </span>
-  );
-}
-
 /** Google's "G", drawn in four colours. */
 function GoogleMark() {
   return (
@@ -562,11 +562,4 @@ function GoogleMark() {
       <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z" />
     </svg>
   );
-}
-
-/** A date as the player reads it, e.g. 19 Dec 2026. */
-function shortDate(iso: string, lang: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
 }
