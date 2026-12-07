@@ -425,8 +425,9 @@ Google account, so test it by hand after changes.
   every character whose face must be placed. Pictures outside a universe folder are
   ignored on purpose (for example "Imu mommy.png", which the owner keeps out of the
   game). As of 3 Dec 2026: all 52 Dragon Ball characters, all 62 One Piece characters, all 58
-  Naruto characters and 11 Jujutsu Kaisen ones (Sukuna, Gojo, Yuta, Yuji, Kenjaku, Yuki;
-  Toji on 4 Dec; Kashimo, Hakari, Maki and Geto on 5 Dec). **Publish only what the owner names**: when he adds pictures and says
+  Naruto characters and 16 Jujutsu Kaisen ones (Sukuna, Gojo, Yuta, Yuji, Kenjaku, Yuki;
+  Toji on 4 Dec; Kashimo, Hakari, Maki and Geto on 5 Dec; Jogo, Mahito, Ryu, Uro and
+  Yorozu on 7 Dec). **Publish only what the owner names**: when he adds pictures and says
   to hold some back, ask before pushing anything he did not name (the six Jujutsu Kaisen
   pictures went live on 2 Dec without his go-ahead).
   The owner may hold pictures back to publish later: list their ids in
