@@ -424,16 +424,14 @@ Google account, so test it by hand after changes.
   in `src/assets/cards/crops.json`, writes the WebP and the `CREDITS.md` row, and lists
   every character whose face must be placed. Pictures outside a universe folder are
   ignored on purpose (for example "Imu mommy.png", which the owner keeps out of the
-  game). As of 3 Dec 2026: all 52 Dragon Ball characters, all 62 One Piece characters, all 58
-  Naruto characters and 18 Jujutsu Kaisen ones (Sukuna, Gojo, Yuta, Yuji, Kenjaku, Yuki;
-  Toji on 4 Dec; Kashimo, Hakari, Maki and Geto on 5 Dec; Jogo, Mahito, Ryu, Uro and
-  Yorozu on 7 Dec; Choso and Higuruma on 8 Dec). **Publish only what the owner names**: when he adds pictures and says
-  to hold some back, ask before pushing anything he did not name (the six Jujutsu Kaisen
-  pictures went live on 2 Dec without his go-ahead).
-  The owner may hold pictures back to publish later: list their ids in
-  `src/assets/cards/held.json` (empty now), which the script skips. Naruto's last eight
-  were held this way from 2 to 3 Dec 2026. To process one universe only, point the
-  script at a folder holding just that universe's sub-folder. Names may also be fuller
+  game). As of 9 Dec 2026: all 52 Dragon Ball characters, all 62 One Piece characters, all 58
+  Naruto characters and 36 of the 40 Jujutsu Kaisen ones. Not published (held in
+  `src/assets/cards/held.json`): Kasumi Miwa, Mai Zenin, Nobara and Hana Kurusu, whose
+  pictures are sexualized while the characters are minors in the story; Claude does not
+  publish such pictures, and they can go in once the owner makes versions in an ordinary
+  outfit and pose. **Publish only what the owner names**: ask before pushing anything he
+  did not name. To process one universe only, point the script at a folder holding just
+  that universe's sub-folder. Names may also be fuller
   than the game's ("Karin Uzumaki" → Karin, "Captain Yamato" → Yamato). The folder also holds Bellamy, Brogy and Dorry, who are not in the game's One Piece list, so the script skips them. The Notices page's
   "Pictures" paragraph says some cards show pictures made for the fan game, removed on
   request (until 22 Nov 2026 it still said the game had none).
