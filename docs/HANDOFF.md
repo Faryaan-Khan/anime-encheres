@@ -425,7 +425,7 @@ Google account, so test it by hand after changes.
   every character whose face must be placed. Pictures outside a universe folder are
   ignored on purpose (for example "Imu mommy.png", which the owner keeps out of the
   game). As of 9 Dec 2026: all 52 Dragon Ball characters, all 62 One Piece characters, all 58
-  Naruto characters and 36 of the 40 Jujutsu Kaisen ones. Not published (held in
+  Naruto characters, 36 of the 40 Jujutsu Kaisen ones and 24 Bleach ones. Not published (held in
   `src/assets/cards/held.json`): Kasumi Miwa, Mai Zenin, Nobara and Hana Kurusu, whose
   pictures are sexualized while the characters are minors in the story; Claude does not
   publish such pictures, and they can go in once the owner makes versions in an ordinary

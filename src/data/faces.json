@@ -39,6 +39,11 @@
   "y": 0.15,
   "size": 0.3
  },
+ "askin-nakk-le-vaar": {
+  "x": 0.45,
+  "y": 0.12,
+  "size": 0.22
+ },
  "asuma-sarutobi": {
   "x": 0.55,
   "y": 0.12,
@@ -48,6 +53,11 @@
   "x": 0.5,
   "y": 0.17,
   "size": 0.22
+ },
+ "baraggan-louisenbairn": {
+  "x": 0.5,
+  "y": 0.12,
+  "size": 0.25
  },
  "bardock": {
   "x": 0.55,
@@ -114,6 +124,11 @@
   "y": 0.27,
   "size": 0.45
  },
+ "byakuya-kuchiki": {
+  "x": 0.55,
+  "y": 0.12,
+  "size": 0.22
+ },
  "cabba": {
   "x": 0.55,
   "y": 0.17,
@@ -172,6 +187,11 @@
  "choso": {
   "x": 0.54,
   "y": 0.27,
+  "size": 0.22
+ },
+ "coyote-starrk": {
+  "x": 0.48,
+  "y": 0.1,
   "size": 0.22
  },
  "crocodile": {
@@ -269,6 +289,16 @@
   "y": 0.12,
   "size": 0.3
  },
+ "genryusai-yamamoto": {
+  "x": 0.62,
+  "y": 0.2,
+  "size": 0.3
+ },
+ "gerard-valkyrie": {
+  "x": 0.55,
+  "y": 0.1,
+  "size": 0.22
+ },
  "gogeta": {
   "x": 0.55,
   "y": 0.12,
@@ -308,6 +338,11 @@
   "x": 0.55,
   "y": 0.1,
   "size": 0.3
+ },
+ "gremmy-thoumeaux": {
+  "x": 0.55,
+  "y": 0.17,
+  "size": 0.25
  },
  "hagoromo-otsutsuki": {
   "x": 0.55,
@@ -364,6 +399,16 @@
   "y": 0.3,
   "size": 0.4
  },
+ "ichibe-hyosube": {
+  "x": 0.55,
+  "y": 0.15,
+  "size": 0.25
+ },
+ "ichigo-kurosaki": {
+  "x": 0.43,
+  "y": 0.12,
+  "size": 0.22
+ },
  "imu": {
   "x": 0.5,
   "y": 0.25,
@@ -376,6 +421,11 @@
  },
  "iruka-umino": {
   "x": 0.5,
+  "y": 0.12,
+  "size": 0.25
+ },
+ "isshin-kurosaki": {
+  "x": 0.45,
   "y": 0.12,
   "size": 0.25
  },
@@ -408,6 +458,11 @@
   "x": 0.55,
   "y": 0.12,
   "size": 0.25
+ },
+ "jugram-haschwalth": {
+  "x": 0.5,
+  "y": 0.12,
+  "size": 0.22
  },
  "junpei-yoshino": {
   "x": 0.6,
@@ -464,6 +519,11 @@
   "y": 0.22,
   "size": 0.35
  },
+ "kenpachi-zaraki": {
+  "x": 0.43,
+  "y": 0.12,
+  "size": 0.22
+ },
  "kento-nanami": {
   "x": 0.45,
   "y": 0.12,
@@ -514,6 +574,11 @@
   "y": 0.12,
   "size": 0.25
  },
+ "kisuke-urahara": {
+  "x": 0.6,
+  "y": 0.2,
+  "size": 0.22
+ },
  "kiyotaka-ijichi": {
   "x": 0.5,
   "y": 0.14,
@@ -554,6 +619,11 @@
   "y": 0.27,
   "size": 0.42
  },
+ "lille-barro": {
+  "x": 0.5,
+  "y": 0.1,
+  "size": 0.22
+ },
  "loki": {
   "x": 0.45,
   "y": 0.12,
@@ -592,6 +662,11 @@
  "master-roshi": {
   "x": 0.5,
   "y": 0.07,
+  "size": 0.3
+ },
+ "mayuri-kurotsuchi": {
+  "x": 0.22,
+  "y": 0.17,
   "size": 0.3
  },
  "mechamaru": {
@@ -684,6 +759,11 @@
   "y": 0.12,
   "size": 0.25
  },
+ "nelliel-tu-odelschwanck": {
+  "x": 0.45,
+  "y": 0.15,
+  "size": 0.25
+ },
  "nico-robin": {
   "x": 0.6,
   "y": 0.1,
@@ -743,6 +823,11 @@
   "x": 0.45,
   "y": 0.13,
   "size": 0.3
+ },
+ "retsu-unohana": {
+  "x": 0.5,
+  "y": 0.12,
+  "size": 0.22
  },
  "rob-lucci": {
   "x": 0.55,
@@ -824,6 +909,11 @@
   "y": 0.12,
   "size": 0.3
  },
+ "senjumaru-shutara": {
+  "x": 0.5,
+  "y": 0.15,
+  "size": 0.25
+ },
  "shanks": {
   "x": 0.52,
   "y": 0.18,
@@ -849,6 +939,11 @@
   "y": 0.34,
   "size": 0.28
  },
+ "shunsui-kyoraku": {
+  "x": 0.5,
+  "y": 0.2,
+  "size": 0.3
+ },
  "silvers-rayleigh": {
   "x": 0.55,
   "y": 0.17,
@@ -858,6 +953,11 @@
   "x": 0.55,
   "y": 0.07,
   "size": 0.25
+ },
+ "sosuke-aizen": {
+  "x": 0.45,
+  "y": 0.13,
+  "size": 0.2
  },
  "suguru-geto": {
   "x": 0.78,
@@ -919,6 +1019,11 @@
   "y": 0.15,
   "size": 0.4
  },
+ "toshiro-hitsugaya": {
+  "x": 0.6,
+  "y": 0.13,
+  "size": 0.22
+ },
  "trafalgar-law": {
   "x": 0.32,
   "y": 0.3,
@@ -934,10 +1039,20 @@
   "y": 0.12,
   "size": 0.25
  },
+ "ulquiorra-cifer": {
+  "x": 0.45,
+  "y": 0.12,
+  "size": 0.22
+ },
  "uraume": {
   "x": 0.55,
   "y": 0.13,
   "size": 0.22
+ },
+ "uryu-ishida": {
+  "x": 0.48,
+  "y": 0.1,
+  "size": 0.2
  },
  "usopp": {
   "x": 0.45,
@@ -998,6 +1113,11 @@
   "x": 0.45,
   "y": 0.2,
   "size": 0.4
+ },
+ "yhwach": {
+  "x": 0.48,
+  "y": 0.25,
+  "size": 0.2
  },
  "yorozu": {
   "x": 0.41,
