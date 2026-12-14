@@ -72,8 +72,12 @@ is launched. Notes are grouped New / Changed / Fixed in words a player understan
 any migration, and never say that online opponents can be the computer. Add the
 `CHANGELOG.md` entry in the change's own pull request; tag the commit that went live once
 CI has passed, then create the release with screenshots of what changed (for picture
-batches, a sheet of the new cards and their profile pictures). Screenshots are kept out of
-the repository (`release-screenshots/` is git-ignored).
+batches, a sheet of the new cards and their profile pictures). Attach them to the release
+and show them in its notes (a "Screenshots" section with `<img>` tags pointing at the
+release's own download links). Working copies stay out of the repository
+(`release-screenshots/` is git-ignored), except the README's four phone shots in
+`docs/screenshots/`, which are replaced with the new version's after every release that
+changes how the game looks, so the front page always shows the latest version.
 
 ### Conventions
 

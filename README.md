@@ -41,14 +41,14 @@ turns it into a web app with three ways to play:
 
 The interface is available in **French and English**.
 
-| Home | Bidding | Reveal | Final teams |
-| --- | --- | --- | --- |
-| ![Home screen](docs/screenshots/home.png) | ![Bidding on a hidden card](docs/screenshots/bidding.png) | ![Card revealed and sold](docs/screenshots/reveal.png) | ![Final teams](docs/screenshots/final.png) |
+<!-- Screenshots of the latest release (v0.9.0). Replace them with each new release; older
+     versions keep theirs on their release page. -->
+| Home | Bidding | Characters | Results |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home-phone.png" alt="Home screen" width="200"> | <img src="docs/screenshots/bidding-phone.png" alt="Bidding on a hidden card against the computer" width="200"> | <img src="docs/screenshots/characters-phone.png" alt="Character list with power ratings" width="200"> | <img src="docs/screenshots/results-phone.png" alt="Final teams and the verdict" width="200"> |
 
-Online, each phone only receives what its player may see. Left: the drawer. Right: the
-rival, during the same auction.
-
-![The same auction seen from both phones](docs/screenshots/online-two-phones.png)
+<sub>Version 0.9.0. Screenshots of earlier versions are on each
+[release page](https://github.com/Faryaan-Khan/anime-encheres/releases).</sub>
 
 ## Features
 
