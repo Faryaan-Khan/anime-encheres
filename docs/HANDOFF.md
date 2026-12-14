@@ -60,6 +60,21 @@ the client that calls them.
   to report a problem privately.
 - **Discussions** hold questions and ideas from players.
 
+### Releases
+
+Every version is a git tag (`vMAJOR.MINOR.PATCH`, annotated) and a GitHub release with
+notes and screenshots (https://github.com/Faryaan-Khan/anime-encheres/releases); the same
+notes are in `CHANGELOG.md`, newest first. v0.1.0 to v0.9.0 were added afterwards (15 Dec
+2026) for the history up to 9 Dec 2026. From now on, after each change to the game that
+goes live: a **minor** version (v0.10.0…) for new features or changes, a **patch**
+(v0.9.1…) for picture batches and small fixes; v1.0.0 only when the owner says the game
+is launched. Notes are grouped New / Changed / Fixed in words a player understands, name
+any migration, and never say that online opponents can be the computer. Add the
+`CHANGELOG.md` entry in the change's own pull request; tag the commit that went live once
+CI has passed, then create the release with screenshots of what changed (for picture
+batches, a sheet of the new cards and their profile pictures). Screenshots are kept out of
+the repository (`release-screenshots/` is git-ignored).
+
 ### Conventions
 
 - TypeScript strict, React function components, plain CSS in `src/styles.css`.
