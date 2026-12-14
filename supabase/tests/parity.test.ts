@@ -103,8 +103,8 @@ describe('rooms', () => {
     const view = await rpc('join_room', [` ${code.toLowerCase()} `, GUEST, 'Ben']);
     expect(view.you).toBe(1);
     expect(view.players.map((p) => p.name)).toEqual(['Ana', 'Ben']);
-    expect(await rpcError('join_room', [code, STRANGER, 'Zed'])).toContain('ROOM_FULL');
-    expect(await rpcError('join_room', ['ZZZZZ', GUEST, 'Ben'])).toContain('ROOM_NOT_FOUND');
+    expect(await rpc('join_room', [code, STRANGER, 'Zed'])).toEqual({ error: 'ROOM_FULL' });
+    expect(await rpc('join_room', ['ZZZZZ', GUEST, 'Ben'])).toEqual({ error: 'ROOM_NOT_FOUND' });
   });
 
   it('lets a seated player come back, but nobody new once the game started', async () => {
@@ -112,7 +112,7 @@ describe('rooms', () => {
     const back = await rpc('join_room', [code, GUEST, 'whatever']);
     expect(back.you).toBe(1);
     expect(back.players[1].name).toBe('Ben');
-    expect(await rpcError('join_room', [code, STRANGER, 'Zed'])).toContain('GAME_ALREADY_STARTED');
+    expect(await rpc('join_room', [code, STRANGER, 'Zed'])).toEqual({ error: 'GAME_ALREADY_STARTED' });
   });
 
   it('only the host starts, and only once', async () => {

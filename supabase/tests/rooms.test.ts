@@ -126,7 +126,7 @@ describe('2v2 rooms', () => {
     expect([dia.you, dia.youMember]).toEqual([1, 1]);
     expect(dia.players.map((p) => p.name)).toEqual(['Ana & Cam', 'Ben & Dia']);
     expect(dia.members?.map((side) => side.map((m) => m.name))).toEqual([['Ana', 'Cam'], ['Ben', 'Dia']]);
-    expect(await rpcError('join_room', [code, EVE, 'Eve'])).toContain('ROOM_FULL');
+    expect(await rpc('join_room', [code, EVE, 'Eve'])).toEqual({ error: 'ROOM_FULL' });
     expect(await list(EVE)).toHaveLength(0);
     // Only the host starts, not the host's teammate.
     expect(await rpcError('start_game', [code, CAM])).toContain('HOST_ONLY');
@@ -203,5 +203,41 @@ describe('2v2 rooms', () => {
     const end = await rpc<TeamView>('get_room', [code, DIA]);
     expect(end.players.map((p) => p.team.length).reduce((a, b) => a + b)).toBe(6);
     expect(end.players.every((p) => p.budget === 500 - p.team.length * 10)).toBe(true);
+  });
+});
+
+describe('wrong room codes', () => {
+  it('are answered, not raised, so that they can be counted', async () => {
+    expect(await rpc('join_room', ['ZZZZZ', BEN, 'Ben'])).toEqual({ error: 'ROOM_NOT_FOUND' });
+    const room = await create(ANA, 'Ana', false);
+    await rpc('join_room', [room.code, BEN, 'Ben']);
+    await rpc('start_game', [room.code, ANA]);
+    expect(await rpc('join_room', [room.code, CAM, 'Cam'])).toEqual({ error: 'GAME_ALREADY_STARTED' });
+  });
+
+  it('are limited to 30 in 10 minutes, while right codes are never counted', async () => {
+    const room = await create(ANA, 'Ana', false);
+    for (let i = 0; i < 30; i += 1) {
+      expect(await rpc('join_room', [`Q${String(i).padStart(4, '0')}`, BEN, 'Ben'])).toEqual({ error: 'ROOM_NOT_FOUND' });
+    }
+    // Used up: even a right code is refused for a while.
+    expect(await rpcError('join_room', [room.code, BEN, 'Ben'])).toContain('RATE_LIMITED');
+    // Another device is not affected, and joining a room adds nothing to its count.
+    for (let i = 0; i < 40; i += 1) await rpc('join_room', [room.code, CAM, 'Cam']);
+    expect(await rpc<RoomView>('join_room', [room.code, CAM, 'Cam'])).toMatchObject({ code: room.code });
+  });
+});
+
+describe('the shuffle', () => {
+  it('uses a secure generator for every card of the pool', async () => {
+    const n = await db.query<{ ok: boolean }>(
+      'select bool_and(x >= 0 and x < 1) as ok from (select encheres.secure_random() as x from generate_series(1, 2000)) s',
+    );
+    expect(n.rows[0].ok).toBe(true);
+    const room = await create(ANA, 'Ana', false);
+    await rpc('join_room', [room.code, BEN, 'Ben']);
+    await rpc('start_game', [room.code, ANA]);
+    const deck = await db.query<{ deck: string[] }>('select deck from encheres.rooms where code = $1', [room.code]);
+    expect([...deck.rows[0].deck].sort()).toEqual([...pool].sort());
   });
 });

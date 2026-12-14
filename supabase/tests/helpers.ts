@@ -25,6 +25,7 @@ export const MIGRATIONS = [
   '0018_ranked_trio.sql',
   '0019_friends_after_match.sql',
   '0020_player_profiles.sql',
+  '0021_wrong_code_limit.sql',
 ];
 
 export function readMigration(file: string): string {
