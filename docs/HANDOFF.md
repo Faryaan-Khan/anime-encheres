@@ -510,3 +510,6 @@ Google account, so test it by hand after changes.
 - The Edge Function is deployed by pasting `bundle.js` in the dashboard; it is not
   redeployed by CI. Rebuild and redeploy it when `src/bot/` changes.
 - Sound needs one tap on the page before browsers allow it.
+- Changing the dev tools (Vite 6, Vitest 4) with npm 10 can fail with "Cannot read
+  properties of null (reading 'edgesOut')", an npm bug. Run the install with
+  `npx npm@11 install`; `npm ci` with npm 10 then works as usual.
