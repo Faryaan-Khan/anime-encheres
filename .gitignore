@@ -8,3 +8,6 @@ dist
 coverage
 card-art/
 release-screenshots/
+
+# Google OAuth client secret downloaded from Google Cloud. Never commit it.
+client_secret*.json

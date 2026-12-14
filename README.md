@@ -1,4 +1,27 @@
-# Anime Auction Draft (Enchères Animés)
+<p align="center">
+  <img src="public/logo-192.png" alt="AniDraft logo" width="96" height="96">
+</p>
+
+<h1 align="center">Anime Auction Draft (Enchères Animés)</h1>
+
+<p align="center">
+  <strong>A hidden-card bluffing game for anime fans, in the browser.</strong><br>
+  <a href="https://anime-encheres.pages.dev"><strong>▶ Play now at anime-encheres.pages.dev</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Faryaan-Khan/anime-encheres/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Faryaan-Khan/anime-encheres/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Faryaan-Khan/anime-encheres/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/Faryaan-Khan/anime-encheres/actions/workflows/codeql.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Faryaan-Khan/anime-encheres/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/Faryaan-Khan/anime-encheres?sort=semver"></a>
+  <a href="https://anime-encheres.pages.dev"><img alt="Live site" src="https://img.shields.io/website?url=https%3A%2F%2Fanime-encheres.pages.dev&label=live%20site"></a>
+  <a href="LICENSE"><img alt="Licence: all rights reserved" src="https://img.shields.io/badge/licence-all%20rights%20reserved-lightgrey"></a>
+  <br>
+  <img alt="React 18" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white">
+  <img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-Postgres-3FCF8E?logo=supabase&logoColor=white">
+  <img alt="Cloudflare Pages" src="https://img.shields.io/badge/hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white">
+  <img alt="French and English" src="https://img.shields.io/badge/languages-FR%20%7C%20EN-blue">
+</p>
 
 A two-player bluffing game for anime fans, playable in the browser. One player draws a
 character card and is the only one who sees it; both players then bid for it with a
@@ -107,7 +130,7 @@ Same-device play works immediately. Online play uses the Supabase project config
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm test` | Runs the 191 unit, database, parity, ranking, account, mode, season and bot tests |
+| `npm test` | Runs the unit, database, parity, ranking, account, mode, season and bot tests (261 tests) |
 | `npm run test:e2e` | Plays private rooms, quick matches, modes, friends and the account screens in headless browser sessions (needs Chrome) |
 | `npm run build:opponent` | Bundles the opponent Edge Function into one file for the Supabase dashboard |
 | `npm run ratings` | Rebuilds the power-ratings document, the CSV and the database seed (`0004`) from `src/data/rosters.json` |
@@ -147,15 +170,26 @@ docs/              Architecture, rules, deployment, portfolio notes
 
 ## Card pictures
 
-No artwork ships with this project. Cards are drawn by the app from the character's name
-and universe colour. To show a picture on a card, add an image you are allowed to use to
-`src/assets/cards/`, named after the character id (see
-[src/assets/cards/README.md](src/assets/cards/README.md)).
+On the website, cards show a picture of the character when one is available; the others
+are drawn by the app from the character's name and universe colour. Every picture is
+listed with its source in [src/assets/cards/CREDITS.md](src/assets/cards/CREDITS.md), and
+app-store builds leave them all out (see
+[src/assets/cards/README.md](src/assets/cards/README.md)). Rights holders can ask for a
+picture to be removed through the "rights" topic of the in-game feedback form.
 
 ## Roadmap
 
 - "Undercover" and dice variants seen in the French videos
 - Spectators and audience voting on the final teams
+
+## Contributing and community
+
+- Questions, strategy and ideas: [Discussions](https://github.com/Faryaan-Khan/anime-encheres/discussions)
+- Bugs and feature requests: [Issues](https://github.com/Faryaan-Khan/anime-encheres/issues/new/choose)
+- How to propose a change: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Expected behaviour: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+- Found a way to cheat or see hidden data? Report it privately: [SECURITY.md](SECURITY.md)
+- What changed in each version: [Releases](https://github.com/Faryaan-Khan/anime-encheres/releases)
 
 ## Licence
 
