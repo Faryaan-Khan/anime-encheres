@@ -43,7 +43,7 @@ npm run build:opponent  # after editing src/bot/: rebuild the Edge Function bund
 npm run build
 ```
 
-To ship a change: commit, push to `main`, wait for CI, and Cloudflare Pages deploys within
+To ship a change: open a pull request, wait for CI, merge it into `main`, and Cloudflare Pages deploys within
 about a minute. If the change needs new database functions, apply the migration **before** pushing
 the client that calls them.
 
@@ -57,7 +57,13 @@ the client that calls them.
   deploys the site like any other push to `main`.
 - **CodeQL** (`.github/workflows/codeql.yml`) scans the code for security problems on
   every pull request and weekly; results are on the Security tab. `SECURITY.md` says how
-  to report a problem privately.
+  to report a problem privately (private vulnerability reporting is on).
+- **Security settings** (Settings, Advanced Security): dependency graph, Dependabot alerts
+  and Dependabot security updates are on, as are secret scanning and push protection. CI
+  runs with a read-only token (`permissions: contents: read`).
+- **Ruleset "Protect main"**: `main` cannot be deleted or force-pushed, and changes reach
+  it through a pull request whose `test-and-build` check passed. The owner (repository
+  admin) can bypass it.
 - **Discussions** hold questions and ideas from players.
 
 ### Releases
