@@ -55,9 +55,13 @@ the client that calls them.
 - Routes are hash routes (`#/match`, `#/room/CODE`); see `src/router.ts`.
 - Commits are authored as `Faryaan Khan <Faryaan-Khan@users.noreply.github.com>`. The
   owner's personal email must not appear in the repository.
-- Commit messages carry no AI co-author or session lines (no `Co-Authored-By: Claude`,
-  no `Claude-Session:`). The owner asked for this on 23 Nov 2026, and the whole history
-  was rewritten that day to remove the ones already there (old commit ids changed).
+- Since 15 Dec 2026 Claude may be listed as co-author on this project (and only this
+  one): `Co-Authored-By: Claude <noreply@anthropic.com>`. Commits still carry no session
+  lines (no `Claude-Session:`). Before that, the owner had asked (23 Nov 2026) for no AI
+  co-author lines, and the whole history was rewritten that day to remove the ones
+  already there (old commit ids changed).
+- Since Claude Code took over (15 Dec 2026), changes go on a branch and reach `main`
+  through a pull request (CI runs on it; squash merge keeps the co-author line).
 - Card pictures: website only (see "Character rights" below). They live in
   `src/assets/cards/<character-id>.webp`, each recorded in `CREDITS.md` there; cards
   without one are drawn from the name. Build app versions with `VITE_CARD_IMAGES=off`.
