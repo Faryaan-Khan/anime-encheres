@@ -47,6 +47,19 @@ To ship a change: commit, push to `main`, wait for CI, and Cloudflare Pages depl
 about a minute. If the change needs new database functions, apply the migration **before** pushing
 the client that calls them.
 
+### GitHub
+
+- **Issues** hold the to-do list, with labels (`area: …`, `priority: …`, `waiting on
+  owner`, `on hold`) and milestones ("Retire the Netlify site", "v1.0 launch", "Later").
+  Issue and pull request templates are in `.github/`.
+- **Dependabot** (`.github/dependabot.yml`) opens a grouped pull request for package
+  updates every Monday and one for GitHub Actions monthly. CI runs on them; merging one
+  deploys the site like any other push to `main`.
+- **CodeQL** (`.github/workflows/codeql.yml`) scans the code for security problems on
+  every pull request and weekly; results are on the Security tab. `SECURITY.md` says how
+  to report a problem privately.
+- **Discussions** hold questions and ideas from players.
+
 ### Conventions
 
 - TypeScript strict, React function components, plain CSS in `src/styles.css`.

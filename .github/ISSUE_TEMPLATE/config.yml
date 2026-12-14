@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or chat about the game
+    url: https://github.com/Faryaan-Khan/anime-encheres/discussions
+    about: Questions, strategy and ideas go in Discussions.
+  - name: Rights or takedown request
+    url: https://anime-encheres.pages.dev/#/legal
+    about: Use the "rights" topic of the in-game feedback form.

@@ -1,0 +1,34 @@
+name: Bug report
+description: Something in the game doesn't work as it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where?
+      options:
+        - Quick match / ranked online
+        - Private or public room
+        - Same device or against the computer
+        - Profile, leaderboard or sign-in
+        - Cards, pictures or ratings
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. iPhone 15, Safari
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: Please don't paste your recovery code here; it opens your profile.
