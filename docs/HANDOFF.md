@@ -160,6 +160,7 @@ Migrations, to be run in this order in the Supabase SQL editor. All are idempote
 | `0018_ranked_trio.sql` | Ranked 1v1v1: `find_trio` (queue per universe, stand-ins fill empty seats after the usual wait: `trio_fill`), `rooms.bot_seats` and `left_seats`, `enforce_trio`, `bot_step_trio`, `trio_leave`, `trio_finish`, `trio_bot_move`, `bot_choice_seat` (bot_choice for any seat); `settle_trio` ranks (givers-up last) and moves the single `trio` rating (pairwise win/loss, averaged). `is_mode('trio')`, `total_weight` + 1 (overall over 10 shares). `enforce`, `bot_step`, `resign`, `leave_queue` branch off for 1v1v1 and are otherwise as before |
 | `0019_friends_after_match.sql` | `add_friend_seat` (friend request from the results screen by seat/member; to a stand-in it is stored in `ghost_requests` and shown as sent, never answered), `decline_all_friends`, `friends_json` and `remove_friend` with ghost requests; `bot_step`, `bot_step_trio`: the computer keeps its pace while the player watches and finishes at once only after `watching_seconds()` (15) without a poll; `resign` finishes a game against the computer at once for a player who can no longer buy |
 | `0020_player_profiles.sql` | Other players' profiles: `player_profile` (by tag) and `seat_profile` (by seat of a room the caller played in), built by `public_profile_json` (no recent games, history, sign-in or name rules) with `relation` (self, friends, sent, incoming, none). A stand-in gets `ghost_profile_json`, seeded like its friend-request tag, also found by tag from the requests sent; `ghost_requests.mode` (filled by trigger) and `ghost_overall`; `friends_json` shows a stand-in's score as an overall score. `leaderboard` rows carry `tag` |
+| `0021_wrong_code_limit.sql` | Wrong room codes limited to 30 per address in 10 minutes (`encheres.over_limit`; right codes never counted). `join_room` now *returns* its refusals as `{"error": "ROOM_NOT_FOUND" \| "GAME_ALREADY_STARTED" \| "ROOM_FULL"}` so they can be counted (the client's `throwReturnedError` turns them into the usual errors). `begin_game` shuffles with `encheres.secure_random()` (from `gen_random_uuid()`) |
 
 Functions the client calls:
 
@@ -218,9 +219,9 @@ Things that have bitten this project, so that they do not again:
 - **A statement does not see its own writes.** In `roll_season`, updating ratings and
   recomputing overall scores in one statement used the old ratings. Use two statements.
 - **Where the latest version of a function lives.** Later migrations replace functions
-  from earlier ones. As of 0020: `leaderboard` and `friends_json` are in 0020; `bot_step`,
+  from earlier ones. As of 0021: `join_room` and `begin_game` are in 0021; `leaderboard` and `friends_json` are in 0020; `bot_step`,
   `bot_step_trio`, `resign` and `remove_friend` are in 0019; `enforce`, `leave_queue`, `settle_trio`, `is_mode` and
-  `total_weight` in 0018; `play_as`, `begin_game` and `create_room` in 0017; `join_room`, `start_game`, `play`, `get_room`, `leaving`, `seat_of`, `public_rooms`
+  `total_weight` in 0018; `play_as` and `create_room` in 0017; `start_game`, `play`, `get_room`, `leaving`, `seat_of`, `public_rooms`
   and `room_view` in 0016; `profile_for`, `profile_json`, `roll_season`,
   `update_profile` and `auto_bid_seconds` in 0014; `touch` in 0013; `bot_choice` in 0012;
   `leaderboard` and `sweep_abandoned` in 0011; `settle_match` in 0006;
@@ -512,7 +513,8 @@ Google account, so test it by hand after changes.
 
 - A recovery code is a bearer secret: whoever has it can open the profile.
 - Rate limits are per device and per network address; they slow abuse, they do not stop
-  a determined attacker with many addresses.
+  a determined attacker with many addresses. A flood of requests reaches Supabase before
+  any of these rules run; stopping one at that scale is Supabase's network protection.
 - Front-end code is public, as on any website. The rules, the ratings and the data are
   on the server, which is what a copy would lack.
 - Supabase pauses free projects after about a week without activity.

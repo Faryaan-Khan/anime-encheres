@@ -109,7 +109,7 @@ describe('pairing', () => {
 describe('matched rooms are closed', () => {
   it('cannot be joined by code, started by hand or restarted', async () => {
     const ana = await search(ANA, 'Ana');
-    expect(await rpcError('join_room', [ana.code, CAM, 'Cam'])).toContain('ROOM_NOT_FOUND');
+    expect(await rpc('join_room', [ana.code, CAM, 'Cam'])).toEqual({ error: 'ROOM_NOT_FOUND' });
     expect(await rpcError('start_game', [ana.code, ANA])).toContain('NOT_ALLOWED');
     await search(BEN, 'Ben');
     expect(await rpcError('get_room', [ana.code, CAM])).toContain('NOT_IN_ROOM');

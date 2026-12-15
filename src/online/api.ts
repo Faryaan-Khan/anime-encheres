@@ -92,7 +92,19 @@ async function rpc<T = GameView>(fn: string, args: Record<string, unknown>): Pro
     throw toOnlineError(error);
   }
   if (result.error) throw toOnlineError(result.error);
+  throwReturnedError(result.data);
   return result.data as T;
+}
+
+/**
+ * Some functions answer a refusal as `{ "error": "ROOM_NOT_FOUND" }` instead of
+ * raising it, so that the server can count it (join_room since migration 0021).
+ * Both forms end up as the same OnlineError.
+ */
+export function throwReturnedError(data: unknown): void {
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) return;
+  const error = (data as { error?: unknown }).error;
+  if (typeof error === 'string' && Object.keys(data).length === 1) throw toOnlineError({ message: error });
 }
 
 export interface RoomOptions {
