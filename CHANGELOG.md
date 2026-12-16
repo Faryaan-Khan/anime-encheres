@@ -3,6 +3,11 @@
 Every release of Anime Auction Draft (Enchères Animés), newest first. Each one is also on
 [GitHub Releases](https://github.com/Faryaan-Khan/anime-encheres/releases) with screenshots.
 
+## v0.9.1 — Five more Bleach pictures (2026-12-17)
+
+#### New
+- Bleach pictures for Gin Ichimaru, Yoruichi Shihoin, As Nodt, Rukia Kuchiki and Renji Abarai (29 of 49 now).
+
 ## v0.9.0 — Player profiles and first Bleach pictures (2026-12-09)
 
 Originally shipped on 9 Dec 2026.
