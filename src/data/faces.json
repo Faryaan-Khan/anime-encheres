@@ -39,6 +39,11 @@
   "y": 0.15,
   "size": 0.3
  },
+ "as-nodt": {
+  "x": 0.36,
+  "y": 0.11,
+  "size": 0.2
+ },
  "askin-nakk-le-vaar": {
   "x": 0.45,
   "y": 0.12,
@@ -297,6 +302,11 @@
  "gerard-valkyrie": {
   "x": 0.55,
   "y": 0.1,
+  "size": 0.22
+ },
+ "gin-ichimaru": {
+  "x": 0.43,
+  "y": 0.11,
   "size": 0.22
  },
  "gogeta": {
@@ -824,6 +834,11 @@
   "y": 0.13,
   "size": 0.3
  },
+ "renji-abarai": {
+  "x": 0.53,
+  "y": 0.28,
+  "size": 0.2
+ },
  "retsu-unohana": {
   "x": 0.5,
   "y": 0.12,
@@ -847,6 +862,11 @@
  "roronoa-zoro": {
   "x": 0.5,
   "y": 0.15,
+  "size": 0.2
+ },
+ "rukia-kuchiki": {
+  "x": 0.42,
+  "y": 0.12,
   "size": 0.2
  },
  "ryokugyu": {
@@ -1122,6 +1142,11 @@
  "yorozu": {
   "x": 0.41,
   "y": 0.16,
+  "size": 0.2
+ },
+ "yoruichi-shihoin": {
+  "x": 0.72,
+  "y": 0.45,
   "size": 0.2
  },
  "yuji-itadori": {
