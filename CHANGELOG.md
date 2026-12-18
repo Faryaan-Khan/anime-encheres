@@ -3,6 +3,11 @@
 Every release of Anime Auction Draft (Enchères Animés), newest first. Each one is also on
 [GitHub Releases](https://github.com/Faryaan-Khan/anime-encheres/releases) with screenshots.
 
+## v0.9.2 — Jushiro Ukitake picture (2026-12-19)
+
+#### New
+- Bleach picture for Jushiro Ukitake (30 of 49 now).
+
 ## v0.9.1 — Five more Bleach pictures (2026-12-17)
 
 #### New
