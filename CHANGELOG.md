@@ -3,6 +3,11 @@
 Every release of Anime Auction Draft (Enchères Animés), newest first. Each one is also on
 [GitHub Releases](https://github.com/Faryaan-Khan/anime-encheres/releases) with screenshots.
 
+## v0.9.4 — Grimmjow Jaegerjaquez picture (2026-12-21)
+
+#### New
+- Bleach picture for Grimmjow Jaegerjaquez (32 of 49 now).
+
 ## v0.9.3 — Tier Harribel picture (2026-12-20)
 
 #### New
