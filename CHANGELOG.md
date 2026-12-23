@@ -3,6 +3,11 @@
 Every release of Anime Auction Draft (Enchères Animés), newest first. Each one is also on
 [GitHub Releases](https://github.com/Faryaan-Khan/anime-encheres/releases) with screenshots.
 
+## v0.9.6 — Bazz-B picture (2026-12-24)
+
+#### New
+- Bleach picture for Bazz-B (34 of 49 now).
+
 ## v0.9.5 — Shinji Hirako picture (2026-12-23)
 
 #### New
