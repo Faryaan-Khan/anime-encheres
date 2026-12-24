@@ -130,7 +130,7 @@ Same-device play works immediately. Online play uses the Supabase project config
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm test` | Runs the unit, database, parity, ranking, account, mode, season and bot tests (261 tests) |
+| `npm test` | Runs the unit, database, parity, ranking, account, mode, season and bot tests (266 tests) |
 | `npm run test:e2e` | Plays private rooms, quick matches, modes, friends and the account screens in headless browser sessions (needs Chrome) |
 | `npm run build:opponent` | Bundles the opponent Edge Function into one file for the Supabase dashboard |
 | `npm run ratings` | Rebuilds the power-ratings document, the CSV and the database seed (`0004`) from `src/data/rosters.json` |
