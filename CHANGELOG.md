@@ -3,6 +3,11 @@
 Every release of Anime Auction Draft (Enchères Animés), newest first. Each one is also on
 [GitHub Releases](https://github.com/Faryaan-Khan/anime-encheres/releases) with screenshots.
 
+## v0.9.9 — Bambietta Basterbine picture (2026-12-30)
+
+#### New
+- Bleach picture for Bambietta Basterbine (37 of 49 now).
+
 ## v0.9.8 — Nnoitra Gilga picture (2026-12-29)
 
 #### New
