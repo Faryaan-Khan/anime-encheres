@@ -3,6 +3,11 @@
 Every release of Anime Auction Draft (Enchères Animés), newest first. Each one is also on
 [GitHub Releases](https://github.com/Faryaan-Khan/anime-encheres/releases) with screenshots.
 
+## v0.9.8 — Nnoitra Gilga picture (2026-12-29)
+
+#### New
+- Bleach picture for Nnoitra Gilga (36 of 49 now).
+
 ## v0.9.7 — Sajin Komamura picture (2026-12-25)
 
 #### New
