@@ -3,6 +3,11 @@
 Every release of Anime Auction Draft (Enchères Animés), newest first. Each one is also on
 [GitHub Releases](https://github.com/Faryaan-Khan/anime-encheres/releases) with screenshots.
 
+## v0.9.10 — Kaname Tosen picture (2027-01-01)
+
+#### New
+- Bleach picture for Kaname Tosen (38 of 49 now).
+
 ## v0.9.9 — Bambietta Basterbine picture (2026-12-30)
 
 #### New
