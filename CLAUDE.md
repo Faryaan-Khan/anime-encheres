@@ -23,6 +23,9 @@ reasons behind the design, `docs/GAME_RULES.md` the rules as players see them.
   added to `MIGRATIONS` in `supabase/tests/helpers.ts` and to the list in
   `e2e/online.e2e.mjs`. Apply it in the Supabase SQL editor (project
   `iwlmrwwuslebvaqjahnt`) **before** pushing client code that needs it.
+- **New verse (anime universe):** follow `docs/NEW_VERSE.md`. Fill in
+  `docs/new-verse.template.json`, check it with `node scripts/new-verse.mjs <file>`, and
+  show the owner the list before adding it.
 - **Card pictures:** the owner keeps originals in `card-art/<Universe>/<Character>.png`
   (git-ignored, never committed). Run `python3 scripts/card_art.py card-art` (needs
   Pillow); it makes `src/assets/cards/<id>.webp`, credits and hashes, skips what is

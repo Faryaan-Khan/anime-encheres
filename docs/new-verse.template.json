@@ -1,0 +1,13 @@
+{
+  "id": "verse-id",
+  "name": "Verse Name",
+  "folder": "Verse Name",
+  "color": "#000000",
+  "characters": [
+    ["STRONGEST CHARACTER", 0, "One line saying why, in their peak form"],
+    ["NEXT ONE", 0, "Keep the list sorted from strongest to weakest"]
+  ],
+  "scenes": {
+    "STRONGEST CHARACTER": "their most iconic moment, for the picture prompt"
+  }
+}

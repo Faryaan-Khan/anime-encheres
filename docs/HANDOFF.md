@@ -43,6 +43,10 @@ npm run build:opponent  # after editing src/bot/: rebuild the Edge Function bund
 npm run build
 ```
 
+To add an anime universe, follow `docs/NEW_VERSE.md`: a file to fill in
+(`docs/new-verse.template.json`), a script that checks it and adds it
+(`scripts/new-verse.mjs`), and the list of what else changes.
+
 To ship a change: open a pull request, wait for CI, merge it into `main`, and Cloudflare Pages deploys within
 about a minute. If the change needs new database functions, apply the migration **before** pushing
 the client that calls them.
@@ -126,6 +130,7 @@ supabase/functions/opponent/   Edge Function: the look-ahead opponent (bundle.js
 supabase/migrations/   The database, in order (below)
 supabase/tests/        Database tests, run in PGlite (Postgres in WebAssembly)
 e2e/online.e2e.mjs     Browser test: several isolated browsers play through the real UI
+scripts/new-verse.mjs  Checks a filled-in verse file and adds it (docs/NEW_VERSE.md)
 scripts/ratings.mjs    Generates docs/POWER_RATINGS.md, the CSV and migration 0004
 ```
 
